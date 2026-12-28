@@ -3,13 +3,13 @@
    - PC/tahta açıldığı an kilit ekranı gösterilir.
    - 6 haneli HER kod kabul edilir (istenen davranış; bkz. NOT).
    - Kod girilince 40 dakika süre başlar.
-   - Sağ üstte sürüklenebilir çubuk: kalan süre + "+10 dk Ek Süre" + "Kilitle".
+   - Sağ üstte sürüklenebilir çubuk: kalan süre + "Ek Süre" (+10 dk) + "KAPAT".
    - Süre bitince tahta otomatik kilitlenir.
    ============================================================ */
 
 /* ---------- Ayarlar (buradan değiştirin) ---------- */
 var UNLOCK_MINUTES = 40;        // Kodla açılınca verilen süre (dakika)
-var EXTRA_MINUTES  = 10;        // "+ Ek Süre" tuşunun eklediği süre (dakika)
+var EXTRA_MINUTES  = 10;        // "Ek Süre" tuşunun eklediği süre (dakika)
 var ACCEPT_ANY_6_DIGITS = true; // true: 6 haneli her sayı açar | false: yalnızca STATIC_CODE açar
 var STATIC_CODE = "";           // ACCEPT_ANY_6_DIGITS=false ise geçerli kod
 

@@ -65,8 +65,8 @@ function createLockWindow() {
 /* ---------- Süre çubuğu penceresi (küçük, şeffaf, her zaman üstte) ---------- */
 function createBarWindow() {
   barWindow = new BrowserWindow({
-    width: 410,
-    height: 66,
+    width: 458,
+    height: 74,
     frame: false,
     transparent: true,
     resizable: false,

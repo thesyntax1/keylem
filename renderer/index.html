@@ -217,14 +217,19 @@
 
 <!-- ============ SAĞ ÜST KONTROL ÇUBUĞU (sürüklenebilir) ============ -->
 <div class="control-bar" id="controlBar" hidden title="Sürükleyerek taşıyabilirsiniz">
-  <span class="bar-grip" id="barGrip"><svg class="icon"><use href="#i-grip"/></svg></span>
-  <span class="bar-clock"><svg class="icon"><use href="#i-clock"/></svg></span>
-  <span class="bar-time" id="barTime">40:00</span>
-  <button type="button" class="bar-btn bar-btn-add" id="addTimeBtn">
-    <svg class="icon"><use href="#i-plus"/></svg>10 dk Ek Süre
-  </button>
-  <button type="button" class="bar-btn bar-btn-lock" id="lockBtn">
-    <svg class="icon"><use href="#i-lock"/></svg>Kilitle
+  <span class="bar-brand">
+    <span class="bar-brand-icon"><svg class="icon"><use href="#i-shield"/></svg></span>
+    <span class="bar-brand-text">KeyLem</span>
+  </span>
+  <span class="bar-sep"></span>
+  <span class="bar-timewrap">
+    <svg class="icon"><use href="#i-clock"/></svg>
+    <span class="bar-time" id="barTime">40:00</span>
+  </span>
+  <span class="bar-sep"></span>
+  <button type="button" class="bar-btn bar-btn-add" id="addTimeBtn" title="+10 dakika ekle">Ek Süre</button>
+  <button type="button" class="bar-btn bar-btn-lock" id="lockBtn" title="Tahtayı kilitle">
+    <svg class="icon"><use href="#i-lock"/></svg>KAPAT
   </button>
   <div class="bar-progress"><div class="bar-progress-fill" id="barProgressFill"></div></div>
 </div>

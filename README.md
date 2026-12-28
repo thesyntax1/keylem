@@ -3,8 +3,7 @@
 Bilgisayar / akıllı tahta **açıldığı an kilit ekranı** gelir. Ekrandaki tuş
 takımından **6 haneli bir kod** girilir (6 haneli her sayı kabul edilir),
 tahta açılır ve **40 dakika** süre başlar. Sağ üstte, **sürüklenerek
-taşınabilen** bir süre çubuğu durur: üzerinde kalan süre, **+10 dk Ek Süre**
-ve **Kilitle** tuşları vardır. Süre bitince tahta kendiliğinden yeniden
+taşınabilen** bir süre çubuğu durur: üzerinde kalan süre, **Ek Süre** (yeşil, +10 dk) ve **KAPAT** (kırmızı) tuşları vardır. Süre bitince tahta kendiliğinden yeniden
 kilitlenir.
 
 Tarayıcı önizlemesini açıp hemen deneyebilirsiniz: 6 hane girin → tahta
@@ -21,7 +20,7 @@ açılır, sağ üstteki çubuktan süreyi uzatın ya da kilitleyin.
   çıkar.
 - **40 dakika süre:** Kodla açılınca sayaç başlar; süre bitince otomatik kilit.
 - **Sürüklenebilir süre çubuğu (sağ üst):** Kalan süre + ilerleme çubuğu,
-  **+10 dk Ek Süre** ve **Kilitle** tuşları. Çubuk ekranda istenen yere
+  **Ek Süre** (yeşil, +10 dk) ve **KAPAT** (kırmızı) tuşları. Çubuk ekranda istenen yere
   taşınabilir. Son 10 dakikada turuncu, son 2 dakikada kırmızı yanıp söner.
 - Canlı saat/tarih ve kilit durumu bilgisi arayüzde güncellenir.
 
@@ -93,7 +92,7 @@ Süreler `renderer/app.js` dosyasının üstündeki sabitlerden değiştirilir:
 | Sabit | Anlamı | Varsayılan |
 |---|---|---|
 | `UNLOCK_MINUTES` | Kodla açılınca verilen süre | 40 dk |
-| `EXTRA_MINUTES` | "+ Ek Süre"nin eklediği süre | 10 dk |
+| `EXTRA_MINUTES` | "Ek Süre" tuşunun eklediği süre | 10 dk |
 | `ACCEPT_ANY_6_DIGITS` | `true`: 6 haneli her sayı açar | `true` |
 | `STATIC_CODE` | `ACCEPT_ANY_6_DIGITS=false` ise geçerli tek kod | — |
 
