@@ -56,6 +56,19 @@ npm run dist           # dist/ altına KeyLem Setup.exe üretir
 Kurulum sonrası KeyLem, Windows açılışında otomatik başlar ve tahta
 **kilidi ekranıyla** açılır.
 
+### GitHub Actions ile EXE alma (bilgisayarına indirmeden derletme)
+
+Repoya her push yapıldığında (veya Actions sayfasından **Run workflow**
+denince) `.github/workflows/build-exe.yml` Windows üzerinde EXE'yi derler:
+
+1. GitHub'da repo → **Actions** sekmesi → **Build Windows EXE** iş akışı
+2. En son başarılı çalışmayı aç
+3. **Artifacts** bölümündeki `KeyLem-Windows-Setup` dosyasını indir (30 gün saklanır)
+4. İçindeki `KeyLem Setup` EXE'sini tahtaya kur
+
+EXE imzasızdır; Windows kurulumda "bilinmeyen yayıncı" uyarısı verebilir —
+bu normaldir, kurulumla devam edilir.
+
 ## Ayarlar
 
 Süreler `renderer/app.js` dosyasının üstündeki sabitlerden değiştirilir:
