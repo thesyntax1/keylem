@@ -1,0 +1,65 @@
+name: Build Windows EXE
+
+# Her push'ta (ve elle tetiklenince) Windows kurulum EXE'si derlenir.
+# Sonuç, workflow'un "Artifacts" bölümünden indirilebilir.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - "arena/**"
+    tags:
+      - "v*"
+
+concurrency:
+  group: build-exe-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    name: Windows EXE Derle
+    runs-on: windows-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Kodları al
+        uses: actions/checkout@v4
+
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Bağımlılıkları kur
+        run: npm ci --no-audit --no-fund
+
+      - name: Söz dizimi kontrolü
+        shell: pwsh
+        run: |
+          node --check main.js
+          node --check preload.js
+          node --check renderer/app.js
+
+      - name: EXE derle
+        run: npm run dist
+        env:
+          # Sertifika olmadığı için imzasız derleme (uyarı verir, sorun değil)
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+
+      - name: Özet
+        shell: pwsh
+        run: |
+          Get-ChildItem dist -File | Select-Object Name, Length | Format-Table -AutoSize
+          Get-FileHash "dist/*.exe" -Algorithm SHA256 | Format-List
+
+      - name: EXE'yi artefact olarak yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: KeyLem-Windows-Setup
+          path: dist/*.exe
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,35 @@
+{
+  "name": "keylem",
+  "version": "1.0.0",
+  "description": "KeyLem — Akıllı Tahta & PC Kilit Yazılımı (Edulem Güvenlik Sistemi)",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "preview": "node scripts/serve.js",
+    "dist": "electron-builder --win --publish never"
+  },
+  "devDependencies": {
+    "electron": "^31.3.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "tr.edulem.keylem",
+    "productName": "KeyLem",
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "KeyLem"
+    }
+  }
+}

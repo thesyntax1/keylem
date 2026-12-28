@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KeyLem — Akıllı Tahta Korumada</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ============ SVG İKON SETİ ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-bolt" viewBox="0 0 24 24">
+      <path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3l7 2.8V11c0 4.8-3.4 8.1-7 10-3.6-1.9-7-5.2-7-10V5.8L12 3z"/>
+        <path d="m9 11.8 2.2 2.2L15.5 9.5"/>
+      </g>
+    </symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7 18.5a4.2 4.2 0 0 1-.4-8.38A5.8 5.8 0 0 1 17.9 12 3.6 3.6 0 0 1 17.3 18.5H7z"/>
+        <path d="M12 12v6.5M9.8 14.3 12 12l2.2 2.3"/>
+      </g>
+    </symbol>
+    <symbol id="i-timer" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9.5 2.5h5M12 2.5v4"/>
+        <circle cx="12" cy="14" r="7.5"/>
+        <path d="M12 10.5V14l2.4 2"/>
+      </g>
+    </symbol>
+    <symbol id="i-building" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 21h18M5.5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/>
+        <path d="M15.5 10.5H18A1.5 1.5 0 0 1 19.5 12V21"/>
+        <path d="M8.8 7h1.7M8.8 11h1.7M8.8 15h1.7M12.3 7h1.7M12.3 11h1.7M12.3 15h1.7"/>
+      </g>
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 21.5s-7-5.7-7-11.3a7 7 0 0 1 14 0c0 5.6-7 11.3-7 11.3z"/>
+        <circle cx="12" cy="10" r="2.6"/>
+      </g>
+    </symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4.5" y="10.5" width="15" height="9.5" rx="2"/>
+        <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>
+      </g>
+      <circle cx="12" cy="15.2" r="1.4" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-lock-open" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4.5" y="10.5" width="15" height="9.5" rx="2"/>
+        <path d="M8 10.5V8a4 4 0 0 1 7.8-1.4"/>
+      </g>
+      <circle cx="12" cy="15.2" r="1.4" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-backspace" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9.5 5H19a1.8 1.8 0 0 1 1.8 1.8v10.4A1.8 1.8 0 0 1 19 19H9.5L3.8 12l5.7-7z"/>
+        <path d="m10.5 9.8 6 4.4m0-4.4-6 4.4"/>
+      </g>
+    </symbol>
+    <symbol id="i-grip" viewBox="0 0 24 24">
+      <g fill="currentColor">
+        <circle cx="9" cy="5.5" r="1.5"/><circle cx="15" cy="5.5" r="1.5"/>
+        <circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/>
+        <circle cx="9" cy="18.5" r="1.5"/><circle cx="15" cy="18.5" r="1.5"/>
+      </g>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="8.5"/>
+        <path d="M12 7.5V12l3 2"/>
+      </g>
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+        <path d="M12 5v14M5 12h14"/>
+      </g>
+    </symbol>
+    <symbol id="i-power" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3v7.5"/>
+        <path d="M6.6 6.8a7.5 7.5 0 1 0 10.8 0"/>
+      </g>
+    </symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="12.5" rx="2"/>
+        <path d="M9 20.5h6M12 16.5v4"/>
+      </g>
+    </symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24">
+      <path d="M3 7.2A2.2 2.2 0 0 1 5.2 5h3.6l2 2.4h8A2.2 2.2 0 0 1 21 9.6v7.2a2.2 2.2 0 0 1-2.2 2.2H5.2A2.2 2.2 0 0 1 3 16.8V7.2z"
+        fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="m4.5 12.8 4.6 4.6L19.5 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============ KİLİT EKRANI ============ -->
+<div class="lock-screen" id="lockScreen">
+
+  <header class="topbar">
+    <div class="logo anim" style="--d:.05s">
+      <div class="logo-name">KeyLem</div>
+      <div class="logo-sub">EDULEM GÜVENLİK SİSTEMİ</div>
+    </div>
+    <div class="status-pill anim" style="--d:.12s">
+      <span class="status-dot"></span>
+      AKILLI TAHTA KORUMADA
+    </div>
+  </header>
+
+  <main class="hero">
+    <section class="hero-left">
+      <div class="badge anim" style="--d:.10s"><span class="badge-dot"></span>Akıllı Tahta &amp; PC Kilit Yazılımı v1.0</div>
+
+      <h1 class="anim" style="--d:.18s">Akıllı Tahtanızı<span class="cyan">Tam Güvenceye Alın.</span></h1>
+
+      <p class="lead anim" style="--d:.26s">
+        KeyLem, sınıflarınızdaki akıllı tahtaları ve okul bilgisayarlarını Edulem mobil
+        uygulamasıyla tam entegre şekilde korur. Ders başlangıcında dinamik kodla
+        anında açın, ders bitiminde tek dokunuşla güvenle kilitleyin.
+      </p>
+
+      <div class="chips anim" style="--d:.34s">
+        <span class="chip"><svg class="icon ic-blue"><use href="#i-bolt"/></svg>Anlık Kilit Açma</span>
+        <span class="chip"><svg class="icon ic-blue"><use href="#i-shield"/></svg>Derin Kiosk Koruması</span>
+        <span class="chip"><svg class="icon ic-blue"><use href="#i-cloud"/></svg>Uzaktan Yönetim</span>
+        <span class="chip"><svg class="icon ic-blue"><use href="#i-timer"/></svg>Dinamik TOTP</span>
+      </div>
+
+      <div class="info-card anim" style="--d:.42s">
+        <div class="info-row info-row-top">
+          <span class="info-title">
+            <svg class="icon"><use href="#i-building"/></svg>
+            Okul: KeyLem Akıllı Tahta Koruma Sistemi
+          </span>
+          <span class="edulem-tag"><svg class="icon"><use href="#i-shield"/></svg>Edulem</span>
+        </div>
+        <div class="info-row muted">
+          <svg class="icon"><use href="#i-pin"/></svg>
+          Konum / Sınıf: 12-EA
+        </div>
+        <div class="info-row lock-status">
+          <svg class="icon" id="statusIcon"><use href="#i-lock"/></svg>
+          <span id="lockStatusText">Kilit Durumu: Akıllı Tahta Aktif Korumada (Kilitli)</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="lock-card anim" style="--d:.25s" aria-label="Kilit açma paneli">
+      <div class="clock" id="clockTime">--:--:--</div>
+      <div class="date" id="clockDate">Yükleniyor…</div>
+
+      <div class="keypad-panel" id="keypadPanel">
+        <div class="lock-title">
+          <svg class="icon lock-icon"><use href="#i-lock"/></svg>
+          <span>TAHTA KİLİTLİ</span>
+        </div>
+        <p class="lock-sub">Edulem mobil uygulamasındaki 6 haneli<br/>kodu girin</p>
+
+        <div class="code-slots" id="codeSlots" aria-live="polite">
+          <span class="slot">–</span><span class="slot">–</span><span class="slot">–</span><span class="slot">–</span><span class="slot">–</span><span class="slot">–</span>
+        </div>
+        <div class="code-message" id="codeMessage"></div>
+
+        <div class="keypad" id="keypad">
+          <button type="button" class="key" data-key="1">1</button>
+          <button type="button" class="key" data-key="2">2</button>
+          <button type="button" class="key" data-key="3">3</button>
+          <button type="button" class="key" data-key="4">4</button>
+          <button type="button" class="key" data-key="5">5</button>
+          <button type="button" class="key" data-key="6">6</button>
+          <button type="button" class="key" data-key="7">7</button>
+          <button type="button" class="key" data-key="8">8</button>
+          <button type="button" class="key" data-key="9">9</button>
+          <button type="button" class="key" data-key="clear">C</button>
+          <button type="button" class="key" data-key="0">0</button>
+          <button type="button" class="key" data-key="back" aria-label="Sil"><svg class="icon key-icon"><use href="#i-backspace"/></svg></button>
+        </div>
+
+        <button type="button" class="unlock-btn" id="unlockBtn">KİLİDİ AÇ</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer anim" style="--d:.5s">
+    <svg class="icon"><use href="#i-lock"/></svg>
+    KeyLem Güvenlik Sistemi • Edulem Mobil Uygulamasından Üretilen Dinamik Kod ile Açılır
+  </footer>
+</div>
+
+<!-- ============ AÇILMIŞ EKRAN (tarayıcı simülasyonu; masaüstü uygulamasında gerçek masaüstü görünür) ============ -->
+<div class="desktop-view" id="desktopView">
+  <div class="fake-desktop-icons">
+    <div class="fake-icon"><svg class="icon"><use href="#i-monitor"/></svg><span>Bu Bilgisayar</span></div>
+    <div class="fake-icon"><svg class="icon"><use href="#i-folder"/></svg><span>Belgeler</span></div>
+  </div>
+  <div class="open-card">
+    <div class="open-badge"><svg class="icon"><use href="#i-check"/></svg></div>
+    <h2>Tahta Açık</h2>
+    <div class="open-remaining" id="desktopRemaining">40:00</div>
+    <p>Kalan süre bitince tahta otomatik kilitlenecektir.<br/>
+       Sağ üstteki çubuktan <strong>ek süre</strong> ekleyebilir veya <strong>kilitleyebilirsiniz</strong>.</p>
+  </div>
+</div>
+
+<!-- ============ SAĞ ÜST KONTROL ÇUBUĞU (sürüklenebilir) ============ -->
+<div class="control-bar" id="controlBar" hidden title="Sürükleyerek taşıyabilirsiniz">
+  <span class="bar-grip" id="barGrip"><svg class="icon"><use href="#i-grip"/></svg></span>
+  <span class="bar-clock"><svg class="icon"><use href="#i-clock"/></svg></span>
+  <span class="bar-time" id="barTime">40:00</span>
+  <button type="button" class="bar-btn bar-btn-add" id="addTimeBtn">
+    <svg class="icon"><use href="#i-plus"/></svg>10 dk Ek Süre
+  </button>
+  <button type="button" class="bar-btn bar-btn-lock" id="lockBtn">
+    <svg class="icon"><use href="#i-lock"/></svg>Kilitle
+  </button>
+  <div class="bar-progress"><div class="bar-progress-fill" id="barProgressFill"></div></div>
+</div>
+
+<!-- Masaüstü (Electron) bar penceresinde yalnızca çubuk görünür; preload köprüsü app.js içinde kullanılır -->
+<script src="app.js"></script>
+</body>
+</html>
