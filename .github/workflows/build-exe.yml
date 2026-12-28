@@ -1,9 +1,21 @@
 name: Build Windows EXE
 
-# Her push'ta (ve elle tetiklenince) Windows kurulum EXE'si derlenir.
-# Sonuç, workflow'un "Artifacts" bölümünden indirilebilir.
+# Her push'ta Windows kurulum EXE'si derlenir.
+# - "v*" ile başlayan bir etiket (örn. v1.0.0) gönderilirse EXE otomatik
+#   bir GitHub Release'e eklenerek yayınlanır.
+# - Elle de çalıştırılabilir: Run workflow -> "create_release" işaretlenirse
+#   belirtilen etiket adıyla Release oluşturulur ve EXE eklenir.
 on:
   workflow_dispatch:
+    inputs:
+      create_release:
+        description: "Release oluştur ve EXE'yi ekle"
+        type: boolean
+        default: false
+      release_tag:
+        description: "Release etiketi (ör. v1.0.0) — yalnızca create_release açıksa kullanılır"
+        type: string
+        default: "v1.0.0"
   push:
     branches:
       - main
@@ -16,7 +28,7 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: read
+  contents: write # Release oluşturabilmek için gerekli
 
 jobs:
   build-windows:
@@ -63,3 +75,16 @@ jobs:
           path: dist/*.exe
           if-no-files-found: error
           retention-days: 30
+
+      - name: GitHub Release oluştur ve EXE ekle
+        if: startsWith(github.ref, 'refs/tags/v') || inputs.create_release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.release_tag || github.ref_name }}
+          name: KeyLem ${{ inputs.release_tag || github.ref_name }}
+          generate_release_notes: true
+          prerelease: ${{ contains(inputs.release_tag || github.ref_name, '-') }}
+          fail_on_unmatched_files: true
+          files: dist/*.exe
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

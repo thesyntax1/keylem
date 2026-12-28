@@ -69,6 +69,23 @@ denince) `.github/workflows/build-exe.yml` Windows üzerinde EXE'yi derler:
 EXE imzasızdır; Windows kurulumda "bilinmeyen yayıncı" uyarısı verebilir —
 bu normaldir, kurulumla devam edilir.
 
+### Release'e otomatik gönderme
+
+Derleme EXE'si bir **GitHub Release** sayfasına da otomatik eklenir —
+iki yol var:
+
+- **Etiketle:** `v1.0.0` gibi `v` ile başlayan bir etiket gönder →
+  Actions EXE'yi derleyip aynı adla Release açar, EXE'yi ekler:
+  ```bash
+  git tag v1.0.0
+  git push origin v1.0.0
+  ```
+- **Elle:** Actions → **Build Windows EXE** → **Run workflow** →
+  `create_release` işaretle, etiket adını yaz (ör. `v1.1.0`) → çalıştır.
+
+Yayınlanan sürümü [Releases sayfasından](https://github.com/thesyntax1/keylem/releases)
+EXE dosyasıyla birlikte indirebilirsin.
+
 ## Ayarlar
 
 Süreler `renderer/app.js` dosyasının üstündeki sabitlerden değiştirilir:
