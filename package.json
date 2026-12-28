@@ -1,6 +1,6 @@
 {
   "name": "keylem",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "KeyLem — Akıllı Tahta & PC Kilit Yazılımı (Edulem Güvenlik Sistemi)",
   "main": "main.js",
   "private": true,
