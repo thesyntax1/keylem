@@ -117,13 +117,14 @@ function backspace() {
 function tryUnlock() {
   if (unlocked) return;
   if (code.length < 6) {
+    // Sadece 6 haneli kod kabul edilir; eksik kod = hatalı kod
     shakePanel();
-    setMessage("6 haneli kodu tamamlayın");
+    setMessage("Hatalı Kod");
     return;
   }
   if (!ACCEPT_ANY_6_DIGITS && code !== STATIC_CODE) {
     shakePanel();
-    setMessage("Kod hatalı");
+    setMessage("Hatalı Kod");
     clearCode();
     return;
   }
